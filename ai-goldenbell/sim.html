@@ -48,7 +48,7 @@
     hostFrame = document.createElement('iframe');
     hostFrame.id = 'hostframe';
     hostFrame.src = 'host.html?auto=' + qs.get('host');
-    hostFrame.style.css?v=1210174127Text = 'width:100%;height:520px;border:1px solid #24365f;border-radius:10px;margin:10px 0';
+    hostFrame.style.cssText = 'width:100%;height:520px;border:1px solid #24365f;border-radius:10px;margin:10px 0';
     var w = document.querySelector('.wrap');
     w.insertBefore(hostFrame, document.getElementById('frames'));
   }
