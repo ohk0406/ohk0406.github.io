@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIM · 30명 동시 접속 시험</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;margin:0;background:#0d1730;color:#e8eefb}
+ .wrap{padding:16px 20px}
+ h1{font-size:18px;margin:0 0 12px}
+ .kpi{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+ .box{background:#132445;border:1px solid #24365f;border-radius:12px;padding:12px 16px;min-width:120px}
+ .box b{display:block;font-size:26px;line-height:1.1}
+ .box span{font-size:12px;color:#8ea6d4;font-weight:700}
+ table{width:100%;border-collapse:collapse;font-size:12.5px}
+ th,td{padding:5px 7px;border-bottom:1px solid #22345c;text-align:left}
+ th{color:#8ea6d4;font-size:11.5px}
+ iframe{width:320px;height:520px;border:0;background:#fff}
+ #frames{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;opacity:.9}
+ pre{background:#0a1226;border:1px solid #24365f;border-radius:10px;padding:12px;font-size:12px;overflow:auto;max-height:300px}
+ button{background:#2a4a8f;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:800;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SIM · 참가자 동시 접속 시험 (실제 참가자 화면을 iframe으로 30개 띄웁니다)</h1>
+  <div class="kpi">
+    <div class="box"><b id="k1">-</b><span>참가자 수</span></div>
+    <div class="box"><b id="k2">-</b><span>상태 수신 확인</span></div>
+    <div class="box"><b id="k3">-</b><span>최대 지연(ms)</span></div>
+    <div class="box"><b id="k4">-</b><span>평균 지연(ms)</span></div>
+    <div class="box"><b id="k5">-</b><span>응답 제출</span></div>
+    <div class="box"><b id="k6">-</b><span>DISC 제출</span></div>
+  </div>
+  <button onclick="location.reload()">다시 시작</button>
+  <button onclick="window.__simReport && (document.getElementById('dump').textContent = JSON.stringify(window.__simReport(), null, 1))">리포트 JSON</button>
+  <pre id="dump"></pre>
+  <div id="frames"></div>
+</div>
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var N = parseInt(qs.get('n') || '30', 10);
+  var auto = qs.get('auto') || '1';
+  var frames = [];
+  var host = document.getElementById('frames');
+  var lastTok = null, lat = [];
+  for (var i = 1; i <= N; i++) {
+    var f = document.createElement('iframe');
+    var team = Math.min(6, Math.ceil(i / Math.ceil(N / 6)));
+    f.src = 'index.html?sim=p' + String(i).padStart(2,'0') + '&name=' + encodeURIComponent('참가자' + String(i).padStart(2,'0')) + '&team=' + team + '&auto=' + auto;
+    host.appendChild(f);
+    frames.push(f);
+  }
+  function P(f){ try { return f.contentWindow.GB_PLAYER; } catch(e){ return null; } }
+  function tick(){
+    var conf = 0, seen = new Set(), lats = [], ans = 0, disc = 0;
+    frames.forEach(function(f){
+      var p = P(f); if(!p) return;
+      var st = p.state;
+      if (p.confirmed && st) {
+        conf++;
+        if (st.n) {
+          var k = st.v + '@' + st.n;
+          if (!seen.has(k)) { /* keep */ }
+          lats.push(Date.now() - st.n);
+        }
+      }
+      if (p.local && p.local.ans) ans += Object.keys(p.local.ans).length ? 1 : 0;
+      if (p.local && p.local.disc) disc++;
+    });
+    document.getElementById('k1').textContent = frames.length;
+    document.getElementById('k2').textContent = conf;
+    var mx = lats.length ? Math.max.apply(null, lats) : 0;
+    var av = lats.length ? Math.round(lats.reduce(function(a,b){return a+b},0)/lats.length) : 0;
+    document.getElementById('k3').textContent = lats.length ? mx : '-';
+    document.getElementById('k4').textContent = lats.length ? av : '-';
+    document.getElementById('k5').textContent = ans;
+    document.getElementById('k6').textContent = disc;
+  }
+  setInterval(tick, 700);
+  window.__simReport = function(){
+    var rows = [], lats = [];
+    frames.forEach(function(f, i){
+      var p = P(f);
+      if (!p) { rows.push({i:i+1, err:true}); return; }
+      var st = p.state || {};
+      var l = st.n ? (p.lastState - st.n) : null;
+      if (l != null) lats.push(l);
+      rows.push({
+        i: i+1, pid: p.local.pid, name: p.local.name, team: p.local.team,
+        bus: p.busName, confirmed: !!p.confirmed,
+        phase: st.ph || null, q: st.q ? st.q.i : null,
+        latencyMs: l, answered: Object.keys(p.local.ans||{}).length,
+        disc: !!p.local.disc
+      });
+    });
+    lats.sort(function(a,b){return a-b});
+    return {
+      n: frames.length,
+      confirmed: rows.filter(function(r){return r.confirmed}).length,
+      latency: { n: lats.length, min: lats[0], p50: lats[Math.floor(lats.length/2)], p90: lats[Math.floor(lats.length*0.9)], max: lats[lats.length-1] },
+      rows: rows
+    };
+  };
+})();
+</script>
+</body>
+</html>
