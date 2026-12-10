@@ -11,7 +11,7 @@
   var CH_A = NS + '-a';   // 참가자 → 진행자 (입장/응답)
   var HB_MS = 20000;      // 진행자 상태 하트비트
   var SILENCE_MS = 75000; // 참가자: 이만큼 조용하면 전송로 교체
-  var CONFIRM_MS = 6000;  // 참가자: 연결 후 상태 수신 확인 대기
+  var CONFIRM_MS = 9000;  // 참가자: 연결 후 상태 수신 확인 대기
   var MQ_URLS = [
     'wss://broker.hivemq.com:8884/mqtt',
     'wss://broker.emqx.io:8084/mqtt',
@@ -698,7 +698,10 @@
 
   Host.prototype.publishState = function (force) {
     var t = now();
-    if (!force && t - this.lastPub < 1800) return;
+    if (force) {
+      if (t - (this.lastForce || 0) < 500) return;
+      this.lastForce = t;
+    } else if (t - this.lastPub < 1800) return;
     this.lastPub = t;
     var s = this.stateObj();
     this.buses.forEach(function (b) { if (b.up) b.pub(CH_S, s, true); });
@@ -732,7 +735,8 @@
       if (Array.isArray(m.d) && m.d.length >= 28 && !pl.disc) pl.disc = m.d.slice(0, 28);
     }
     this.save();
-    if (m.k === 'j' || m.k === 'y' || m.k === 'hello') this.publishState();
+    if (m.k === 'j' || m.k === 'hello') this.publishState(true);
+    else if (m.k === 'y') this.publishState();
   };
 
   Host.prototype.teamOf = function (pl) { return pl.team || '?'; };
