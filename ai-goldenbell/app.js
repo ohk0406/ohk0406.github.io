@@ -361,6 +361,7 @@
     this.confirmed = true;
     this.state = s;
     if (s.q && s.q.rev && s.q.c) this.correct[s.q.i] = s.q.c;
+    if (s.ra) { for (var rk in s.ra) { if (s.ra[rk]) this.correct[rk] = s.ra[rk]; } }
     if (s.st && s.st !== this.local.st) {   // 새 세션 → 내 기록도 초기화
       this.local.st = s.st; this.local.ans = {}; this.local.disc = null;
       this.draft = []; this.discIdx = 0; this.correct = {}; this.curQ = -1; this.save();
@@ -644,6 +645,7 @@
     var hq = {};
     try { new URLSearchParams(location.search).forEach(function (v, k) { hq[k] = v; }); } catch (e) {}
     this.rehearsal = hq.auto ? (parseInt(hq.auto, 10) || 5) : 0;
+    this.revMap = (saved && saved.revMap) || {};
     this.buses = [];
     this.msgs = 0;
     this.saveT = 0;
@@ -676,7 +678,10 @@
       if (rb) rb.style.display = '';
       setInterval(function () {
         if (self.phase !== 'quiz') { self.cur = 0; self.rev = false; self.phase = 'quiz'; }
-        else if (!self.rev) { self.rev = true; }
+        else if (!self.rev) {
+          self.rev = true;
+          self.revMap = self.revMap || {}; self.revMap[self.cur] = self.quiz[self.cur].a;
+        }
         else if (self.cur < self.quiz.length - 1) { self.cur++; self.rev = false; }
         else { self.phase = 'end'; }
         self.save(); self.publishState(true); self.render(true);
@@ -688,7 +693,7 @@
     var self = this;
     clearTimeout(this.saveT);
     this.saveT = setTimeout(function () {
-      LS.set('gb.host', { players: self.players, quiz: self.quiz, cur: self.cur, rev: self.rev, phase: self.phase, st: self.st });
+      LS.set('gb.host', { players: self.players, quiz: self.quiz, cur: self.cur, rev: self.rev, phase: self.phase, st: self.st, revMap: self.revMap });
     }, 400);
   };
 
@@ -718,7 +723,7 @@
       if (this.rev) { q.c = c.a; q.note = c.n || ''; }
     }
     return {
-      v: this.v, st: this.st, ht: this.ht, ph: this.phase, q: q,
+      v: this.v, st: this.st, ht: this.ht, ph: this.phase, q: q, ra: this.revMap || {},
       hi: Object.keys(this.players).slice(0, 80), n: now(), qt: this.quiz.length
     };
   };
@@ -798,7 +803,11 @@
       var i = parseInt(btn.getAttribute('data-i'), 10);
       this.cur = i; this.rev = false; this.phase = 'quiz'; this.save(); this.publishState(true); this.render(true); return;
     }
-    if (a === 'reveal') { this.rev = true; this.phase = 'quiz'; this.save(); this.publishState(true); this.render(true); return; }
+    if (a === 'reveal') {
+      this.rev = true; this.phase = 'quiz';
+      this.revMap = this.revMap || {}; this.revMap[this.cur] = this.quiz[this.cur].a;
+      this.save(); this.publishState(true); this.render(true); return;
+    }
     if (a === 'next') {
       if (this.cur < this.quiz.length - 1) { this.cur++; this.rev = false; this.phase = 'quiz'; }
       else { this.phase = 'end'; }
