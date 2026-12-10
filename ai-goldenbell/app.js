@@ -361,8 +361,11 @@
     this.confirmed = true;
     this.state = s;
     if (s.q && s.q.rev && s.q.c) this.correct[s.q.i] = s.q.c;
-    if (s.st && s.st !== this.local.st) { this.local.st = s.st; this.local.st = s.st; this.save(); }
-    if (s.st && s.st !== this.syncedSt) { this.syncedSt = s.st; this.pubSync(); }
+    if (s.st && s.st !== this.local.st) {   // 새 세션 → 내 기록도 초기화
+      this.local.st = s.st; this.local.ans = {}; this.local.disc = null;
+      this.draft = []; this.discIdx = 0; this.correct = {}; this.curQ = -1; this.save();
+    }
+    if (s.ht && s.ht !== this.seenHt) { this.seenHt = s.ht; this.pubSync(); }
     if (s.q && s.q.open && !s.q.rev && s.q.i !== this.curQ) { this.curQ = s.q.i; this.qStart = now(); }
     if (s.q && s.q.rev && s.q.i !== this.curQ) { this.curQ = s.q.i; this.qStart = 0; }
     this.render();
@@ -633,6 +636,7 @@
     this.rev = (saved && saved.rev) || false;
     this.phase = (saved && saved.phase) || 'wait';
     this.st = (saved && saved.st) || ('S' + uid(6));
+    this.ht = 'H' + uid(6);
     this.v = 0;
     this.tab = 'run';
     this.editMode = false;
@@ -714,7 +718,7 @@
       if (this.rev) { q.c = c.a; q.note = c.n || ''; }
     }
     return {
-      v: this.v, st: this.st, ph: this.phase, q: q,
+      v: this.v, st: this.st, ht: this.ht, ph: this.phase, q: q,
       hi: Object.keys(this.players).slice(0, 80), n: now(), qt: this.quiz.length
     };
   };
