@@ -95,6 +95,7 @@
         if (self.closed) return;
         self.errs++;
         if (self.errs >= 2 && self.up) { self.up = false; self.cb.onStatus && self.cb.onStatus('down'); }
+        else if (self.errs === 2 && !self.up) { self.cb.onStatus && self.cb.onStatus('fail'); }
         setTimeout(run, Math.min(8000, 400 * self.errs));
       });
     })();
@@ -147,8 +148,7 @@
     this.ws = ws;
     var connackT = setTimeout(function () {
       if (!self.up) { try { ws.close(); } catch (e) {} }
-    }, 8000);
-    ws.onopen = function () {
+    }, 8000);    ws.onopen = function () {
       var cid = 'gb' + uid(10);
       var vh = [0x00, 0x04, 0x4d, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x3c];
       var pl = mqStr(cid);
@@ -168,7 +168,7 @@
         if (type === 2) { // CONNACK
           clearTimeout(connackT);
           if (body[1] === 0) {
-            self.up = true; self.backoff = 800;
+            self.up = true; self.everUp = true; self.backoff = 800;
             if (self.cb.onStatus) self.cb.onStatus('up');
             self.subscribeAll();
             var q = self.queue; self.queue = [];
@@ -188,7 +188,8 @@
     };
     ws.onclose = function () {
       clearTimeout(connackT);
-      if (self.up && self.cb.onStatus) self.cb.onStatus('down');
+      if (self.up) { if (self.cb.onStatus) self.cb.onStatus('down'); }
+      else if (!self.everUp && self.cb.onStatus) self.cb.onStatus('fail');
       self.up = false;
       self.retry();
     };
@@ -308,6 +309,7 @@
       onMsg: function (ch, obj) { if (ch === CH_S) self.onState(obj); },
       onStatus: function (s) {
         if (s === 'down' && self.confirmed) { self.confirmed = false; self.startedAt = now(); }
+        if (s === 'fail' && !self.confirmed) { setTimeout(function () { if (!self.confirmed) self.startBus(self.candIdx + 1); }, 250); }
       }
     };
     this.bus = this.cands[this.candIdx](cb);
@@ -635,6 +637,9 @@
     this.tab = 'run';
     this.editMode = false;
     this.lastPub = 0;
+    var hq = {};
+    try { new URLSearchParams(location.search).forEach(function (v, k) { hq[k] = v; }); } catch (e) {}
+    this.rehearsal = hq.auto ? (parseInt(hq.auto, 10) || 5) : 0;
     this.buses = [];
     this.msgs = 0;
     this.saveT = 0;
@@ -662,6 +667,17 @@
     });
     this.publishState(true);
     setTimeout(function () { self.publishState(true); }, 1500);
+    if (this.rehearsal) {
+      var rb = document.getElementById('rehearsal');
+      if (rb) rb.style.display = '';
+      setInterval(function () {
+        if (self.phase !== 'quiz') { self.cur = 0; self.rev = false; self.phase = 'quiz'; }
+        else if (!self.rev) { self.rev = true; }
+        else if (self.cur < self.quiz.length - 1) { self.cur++; self.rev = false; }
+        else { self.phase = 'end'; }
+        self.save(); self.publishState(true); self.render(true);
+      }, this.rehearsal * 1000);
+    }
   }
 
   Host.prototype.save = function () {
