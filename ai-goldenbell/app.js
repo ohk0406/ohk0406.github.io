@@ -725,10 +725,7 @@
 
   Host.prototype.publishState = function (force) {
     var t = now();
-    if (force) {
-      if (t - (this.lastForce || 0) < 500) return;
-      this.lastForce = t;
-    } else if (t - this.lastPub < 1800) return;
+    if (!force && t - this.lastPub < 900) return;   // 입장/동기화 응답만 묶어서 보냄(상태 변화는 항상 즉시)
     this.lastPub = t;
     var s = this.stateObj();
     this.buses.forEach(function (b) { if (b.up) b.pub(CH_S, s, true); });
@@ -762,8 +759,8 @@
       if (Array.isArray(m.d) && m.d.length >= 28 && !pl.disc) pl.disc = m.d.slice(0, 28);
     }
     this.save();
-    if (m.k === 'j' || m.k === 'hello') this.publishState(true);
-    else if (m.k === 'y') this.publishState();
+    if (m.k === 'j' || m.k === 'hello') this.publishState(false);
+    else if (m.k === 'y') this.publishState(false);
   };
 
   Host.prototype.teamOf = function (pl) { return pl.team || '?'; };
