@@ -250,6 +250,9 @@
     if (!this.local.ans) this.local.ans = {};
     if (this.simMode) {
       this.local = { pid: qs.sim, name: qs.name || qs.sim, team: qs.team || '1', ans: {}, disc: null, st: '' };
+      this.joined = true;
+    } else {
+      this.joined = !!this.local.joined;
     }
     this.state = null;
     this.hip = 0;
@@ -338,15 +341,15 @@
 
   Player.prototype.pub = function (obj) { if (this.bus && this.bus.pub) this.bus.pub(CH_A, obj); };
   Player.prototype.pubJoin = function () {
-    if (!this.local.name) return;
+    if (!this.joined || !this.local.name) return;
     this.pub({ k: 'j', p: this.local.pid, n: this.local.name, t: this.local.team });
   };
   Player.prototype.pubSync = function () {
-    if (!this.local.name) return;
+    if (!this.joined || !this.local.name) return;
     this.pub({ k: 'y', p: this.local.pid, n: this.local.name, t: this.local.team, a: this.local.ans, d: this.local.disc });
   };
   Player.prototype.syncTick = function () {
-    if (!this.local.name) return;
+    if (!this.joined || !this.local.name) return;
     this.pubJoin(); this.pubSync();
   };
 
@@ -366,7 +369,7 @@
   };
 
   Player.prototype.view = function () {
-    if (!this.local.name) return 'join';
+    if (!this.joined || !this.local.name) return 'join';
     var s = this.state;
     if (!s) return 'connecting';
     if (s.ph === 'quiz' && s.q) return 'quiz';
@@ -412,11 +415,14 @@
       var nm = ($('#pname') && $('#pname').value || '').trim();
       if (!nm) { alert('이름을 입력해 주세요.'); return; }
       if (!this.local.team) { alert('조를 선택해 주세요.'); return; }
-      this.local.name = nm.slice(0, 12); this.save();
+      this.local.name = nm.slice(0, 12); this.local.joined = true; this.joined = true; this.save();
       this.pubJoin(); this.pubSync();
       setTimeout(function () { self.pubJoin(); }, 1200);
       this.render();
       return;
+    }
+    if (a === 'rejoin') {
+      this.joined = false; this.local.joined = false; this.save(); this.render(); return;
     }
     if (a === 'answer') { this.submitAnswer(btn.getAttribute('data-v')); return; }
     if (a === 'dscale') {
@@ -526,6 +532,7 @@
       (n ? '<p style="margin:14px 0 0;font-weight:800;color:#16213e">지금 ' + n + '명 입장</p>' : '') +
       (sc.total ? '<p class="scoreline">현재 점수 ' + sc.got + ' / ' + sc.total + '</p>' : '') +
       '<p style="margin-top:18px;color:#6b7280;font-weight:700">곧 시작합니다. 화면을 닫지 마세요.</p>' +
+      '<button class="btn ghost sm" data-act="rejoin" style="margin-top:14px">이름·조 바꾸기</button>' +
       '</div>';
   };
 
