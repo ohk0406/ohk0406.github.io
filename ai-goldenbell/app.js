@@ -511,7 +511,9 @@
       teams += '<button data-act="team" data-team="' + i + '" class="' + (t == String(i) ? 'on' : '') + '">' + i + '조</button>';
     }
     return '' +
-      '<div class="brand"><div class="bell">🔔</div><div><h1>AI 골든벨 팀빌딩</h1>' +
+      '<div class="brand"><div class="bell">🔔</div><div>' +
+      '<p style="margin:0 0 3px;font-size:12px;color:#8a6b00;font-weight:900;letter-spacing:-.01em">2026 차세대반도체 분야 연합캠프(5개대학)</p>' +
+      '<h1>AI 골든벨 팀빌딩</h1>' +
       '<p>이름과 조를 입력하고 입장하세요</p></div></div>' +
       '<div class="card">' +
       '<div class="field"><label>이름</label><input id="pname" value="' + esc(this.local.name) + '" placeholder="예: 김민수" autocomplete="off" maxlength="12"></div>' +
@@ -880,7 +882,7 @@
       this.blob(rows.join('\r\n'), 'text/csv;charset=utf-8', 'aigoldenbell_' + stamp + '.csv');
     } else {
       var data = {
-        event: 'AI 골든벨 팀빌딩', exportedAt: new Date().toISOString(), session: this.st,
+        event: '2026 차세대반도체 분야 연합캠프(5개대학) · AI 골든벨', exportedAt: new Date().toISOString(), session: this.st,
         teams: teamArr, quiz: this.quiz,
         players: pids.map(function (pid) {
           var p = this.players[pid], c = 0;
@@ -911,7 +913,8 @@
     w.document.write('<html><head><meta charset="utf-8"><title>참가자 QR</title>' +
       '<style>body{font-family:sans-serif;text-align:center;padding:30px;background:#fff}img{width:min(80vw,80vh)}' +
       'h1{font-size:26px}code{font-size:18px}</style></head><body>' +
-      '<h1>AI 골든벨 팀빌딩 · 참가자 입장</h1><img src="qr.png" alt="QR">' +
+      '<h1>2026 차세대반도체 분야 연합캠프(5개대학)</h1>' +
+      '<h2 style="font-size:20px;margin:0 0 12px">AI 골든벨 · 참가자 입장</h2><img src="qr.png" alt="QR">' +
       '<p><code>' + url + '</code></p></body></html>');
   };
 
