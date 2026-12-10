@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>DBG · 전송로 진단</title>
+<style>body{font-family:monospace;background:#111;color:#0f0;padding:16px;font-size:13px}pre{white-space:pre-wrap}</style>
+</head><body>
+<h1 style="color:#fff;font-size:16px">전송로 진단 (PubNub JSONP / MQTT)</h1>
+<pre id="log">start</pre>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var L = [];
+  function log(s){ L.push((performance.now()/1000).toFixed(2) + 's  ' + s); document.getElementById('log').textContent = L.join('\n'); }
+  var NET = window.GB_NET;
+  var t0 = performance.now();
+  var pn = new NET.PnBus([NET.CH_S], {
+    onMsg: function(ch, m){ log('PN MSG ' + ch + ' ' + JSON.stringify(m).slice(0,120)); },
+    onStatus: function(s){ log('PN STATUS ' + s); }
+  });
+  pn.open();
+  log('pn opened');
+  var mqs = NET.MQ_URLS.map(function(u){
+    var b = new NET.MqBus(u, [NET.CH_S], {
+      onMsg: function(ch, m){ log('MQ[' + b.name + '] MSG ' + JSON.stringify(m).slice(0,80)); },
+      onStatus: function(s){ log('MQ[' + b.name + '] ' + s); }
+    });
+    b.open(); return b;
+  });
+  log('mqtt opened x' + mqs.length);
+  window.__dbg = {
+    pubPN: function(){ pn.pub(NET.CH_A, {k:'j', p:'dbg1', n:'진단', t:'1'}); log('PN publish join'); },
+    pubMQ: function(){ mqs.forEach(function(b){ b.pub(NET.CH_A, {k:'j', p:'dbg2', n:'진단MQ', t:'2'}); }); log('MQ publish join'); },
+    state: function(){ return {pn: pn.up, errs: pn.errs, closed: pn.closed, mq: mqs.map(function(b){return b.name+':'+b.up})}; }
+  };
+})();
+</script>
+</body></html>
