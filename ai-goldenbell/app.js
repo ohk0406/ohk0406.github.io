@@ -244,6 +244,7 @@
     try { new URLSearchParams(location.search).forEach(function (v, k) { qs[k] = v; }); } catch (e) {}
     this.simMode = !!qs.sim;
     this.simAuto = qs.auto === '1';
+    this.simBus = qs.bus || '';
     this.local = LS.get('gb.player', null) || { pid: 'p' + uid(8), name: '', team: '', ans: {}, disc: null, st: '' };
     if (!this.local.pid) this.local.pid = 'p' + uid(8);
     if (!this.local.ans) this.local.ans = {};
@@ -283,9 +284,14 @@
 
   Player.prototype.buildBuses = function () {
     var self = this;
+    var pnOnly = !this.simMode ? false : (this.simBus !== 'mqtt');
     this.cands = [];
-    this.cands.push(function (cb) { return new PnBus([CH_S], cb); });
-    MQ_URLS.forEach(function (u) { self.cands.push(function (cb) { return new MqBus(u, [CH_S], cb); }); });
+    if (pnOnly) this.cands.push(function (cb) { return new PnBus([CH_S], cb); });
+    var urls = MQ_URLS.slice(0, 3);
+    if (this.simBus === 'hivemq') urls = [MQ_URLS[0]];
+    if (this.simBus === 'emqx') urls = [MQ_URLS[1]];
+    if (this.simBus === 'dash') urls = [MQ_URLS[2]];
+    urls.forEach(function (u) { self.cands.push(function (cb) { return new MqBus(u, [CH_S], cb); }); });
     this.startBus(0);
   };
 

@@ -48,7 +48,7 @@
   for (var i = 1; i <= N; i++) {
     var f = document.createElement('iframe');
     var team = Math.min(6, Math.ceil(i / Math.ceil(N / 6)));
-    f.src = 'index.html?sim=p' + String(i).padStart(2,'0') + '&name=' + encodeURIComponent('참가자' + String(i).padStart(2,'0')) + '&team=' + team + '&auto=' + auto;
+    f.src = 'index.html?sim=p' + String(i).padStart(2,'0') + '&name=' + encodeURIComponent('참가자' + String(i).padStart(2,'0')) + '&team=' + team + '&auto=' + auto + '&bus=' + (qs.get('bus')||'');
     host.appendChild(f);
     frames.push(f);
   }
