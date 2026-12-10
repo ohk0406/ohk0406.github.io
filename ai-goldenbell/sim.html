@@ -60,11 +60,7 @@
       var st = p.state;
       if (p.confirmed && st) {
         conf++;
-        if (st.n) {
-          var k = st.v + '@' + st.n;
-          if (!seen.has(k)) { /* keep */ }
-          lats.push(Date.now() - st.n);
-        }
+        if (st.n && p.lastState) lats.push(p.lastState - st.n);
       }
       if (p.local && p.local.ans) ans += Object.keys(p.local.ans).length ? 1 : 0;
       if (p.local && p.local.disc) disc++;

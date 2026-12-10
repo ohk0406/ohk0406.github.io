@@ -908,7 +908,11 @@
       '<div class="box"><div class="n">' + (st ? st.rate + '%' : '-') + '</div><div class="l">정답률</div></div>' +
       '</div>';
 
-    h += '<div class="card" style="margin-bottom:14px">';
+    var phName = { wait: '대기', quiz: '퀴즈 진행', disc: 'DISC', end: '종료' }[this.phase] || this.phase;
+    h += '<div class="card" style="margin-bottom:14px"><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">' +
+      '<span class="pill ' + (this.phase === 'quiz' ? 'g' : 'y') + '">현재 단계: ' + phName + '</span>' +
+      (this.phase !== 'quiz' && q ? '<span class="mini">지금 참가자 화면에는 이 문제가 떠 있지 않습니다. 다시 띄우려면 [문제 열기]를 누르세요.</span>' : '') +
+      '</div>';
     if (!q) {
       h += '<p class="hint" style="margin:0">문제를 고르고 [문제 열기]를 누르면 참가자 화면에 문제가 뜹니다.</p>';
     } else {
@@ -923,7 +927,7 @@
         '<div class="barbox x"><div class="lab">X</div><div class="val">' + st.x + '</div></div></div>';
     }
     h += '<div class="row" style="margin-top:14px">' +
-      '<button class="btn gold" data-act="reveal" ' + (q && !this.rev ? '' : 'disabled') + '>정답 공개</button>' +
+      '<button class="btn gold" data-act="reveal" ' + (q && !this.rev && this.phase === 'quiz' ? '' : 'disabled') + '>정답 공개</button>' +
       '<button class="btn" data-act="next">' + (i >= this.quiz.length - 1 ? '퀴즈 종료' : '다음 문제 →') + '</button>' +
       '<button class="btn ghost" data-act="prev" ' + (i > 0 ? '' : 'disabled') + '>← 이전</button>' +
       '</div></div>';
