@@ -24,7 +24,7 @@
   function hello() { net.send({ t: 'hello', p: { pid: ME.pid, n: ME.name, t: ME.team } }); }
   hello(); setTimeout(hello, 1500); setTimeout(hello, 4000);
   setInterval(function () {
-    net.send({ t: 'ping', pid: ME.pid });
+    net.send({ t: 'ping', pid: ME.pid, nm: ME.name, tm: ME.team });
     if (!st || GB.now() - stAt > 9000) hello();
   }, 11000);
 
@@ -59,7 +59,7 @@
     render(true);
   }
   function sendAns(v) {
-    var d = { t: 'ans', pid: ME.pid, qi: st.qi, v: v };
+    var d = { t: 'ans', pid: ME.pid, qi: st.qi, v: v, nm: ME.name, tm: ME.team };
     net.send(d);
     setTimeout(function () { if (st && st.ph === 'q' && st.qi === d.qi) net.send(d); }, 1000);
   }

@@ -29,6 +29,7 @@
       save(); pub(true); render();
     } else if (d.t === 'ans') {
       var q = H.ps[d.pid];
+      if (!q && d.nm) { q = H.ps[d.pid] = { n: d.nm, t: d.tm, a: {}, ls: 0 }; }   // 진행자 화면이 새로 켜져 명단을 잃어도 응답으로 복구
       if (!q) return;
       if (d.qi !== H.qi) return;               // 지난 문제 응답은 버림
       if (d.v !== 'O' && d.v !== 'X') return;
@@ -38,6 +39,7 @@
     } else if (d.t === 'ping') {
       var r = H.ps[d.pid];
       if (r) { r.ls = GB.now(); }
+      else if (d.nm) { H.ps[d.pid] = { n: d.nm, t: d.tm, a: {}, ls: GB.now() }; save(); pub(true); render(); }
       else { render(); }
     } else if (d.t === 'cmd' && d.c === 'board-off') {
       if (H.ov === 'board') { H.ov = null; save(); pub(); render(); }
