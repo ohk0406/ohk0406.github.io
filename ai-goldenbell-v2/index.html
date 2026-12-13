@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060a14">
+<title>AI 골든벨 · 2026 차세대반도체 분야 연합캠프</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="landing">
+<div class="bgimg"></div>
+
+<main class="landing">
+  <section class="hero">
+    <div class="hero__eyebrow"><i></i> 2026 차세대반도체 분야 연합캠프 · 2시간 OT</div>
+
+    <div class="hero__title">
+      <svg class="bell" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="bgold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff4cf"/><stop offset=".42" stop-color="#ffc94a"/><stop offset="1" stop-color="#d98f00"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 6c-3.6 0-6.4 2.7-6.4 6.2v3.1C29.4 18.6 20 30.2 20 44v18l-6 10h72l-6-10V44c0-13.8-9.4-25.4-23.6-28.7v-3.1C56.4 8.7 53.6 6 50 6z" fill="url(#bgold)"/>
+        <rect x="13" y="72" width="74" height="7" rx="3.5" fill="url(#bgold)"/>
+        <circle cx="50" cy="88" r="8" fill="url(#bgold)"/>
+        <path d="M34 26c-5 5-8 11-8 18" stroke="#fffbe8" stroke-width="4" stroke-linecap="round" opacity=".7" fill="none"/>
+      </svg>
+      <h1>AI <em>골든벨</em></h1>
+      <span class="live"><i></i>LIVE</span>
+    </div>
+
+    <p class="hero__sub">2026 차세대반도체 분야 연합캠프</p>
+    <p class="hero__meta">5개 대학 연합 · 33명 · 6개 조 · OX 퀴즈 15문항</p>
+    <p class="hero__desc">진행자가 문제를 읽고, 정답 공개와 다음 문제를 직접 여는 실시간 OX 퀴즈입니다. 핸드폰으로 O 또는 X를 누르면 발표 화면에 바로 집계됩니다.</p>
+  </section>
+
+  <section class="entry">
+    <div class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title">참가자 입장</h2>
+        <span class="panel__tag">학생</span>
+      </div>
+
+      <div id="returning" class="hidden">
+        <div class="whoami">
+          <span>이미 입장한 기록이 있습니다.</span>
+          <b id="returningWho"></b>
+        </div>
+        <button class="btn gold" id="btnContinue" style="margin-bottom:10px">이어서 입장하기</button>
+        <button class="btn sm ghost" id="btnSwitch">다른 이름으로 입장</button>
+      </div>
+
+      <form id="joinForm">
+        <div class="field">
+          <label for="pname">이름</label>
+          <input id="pname" type="text" maxlength="12" autocomplete="name" placeholder="이름을 입력하세요" required>
+        </div>
+        <div class="field">
+          <label>소속 조</label>
+          <div class="teams" id="teamPick"></div>
+        </div>
+        <button class="btn gold" type="submit" id="btnJoin">입장하기</button>
+        <p class="hint">이름과 조는 진행자가 집계할 때 쓰입니다. 정답 공개 전까지 O/X를 바꿀 수 있습니다.</p>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title">진행자 모드</h2>
+        <span class="panel__tag">교강사</span>
+      </div>
+      <div class="gate">
+        <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="진행자 핀">
+        <button id="btnHost">들어가기</button>
+      </div>
+      <p class="hint">진행자 화면은 학생에게 보이지 않습니다. 핀은 진행 안내문에 있습니다.</p>
+    </div>
+  </section>
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

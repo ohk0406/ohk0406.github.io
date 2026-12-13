@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060a14">
+<title>AI 골든벨 · 진행자</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="host">
+<div class="hbar" id="bar"></div>
+
+<div class="hwrap">
+  <div class="hbody">
+    <div class="hgrid">
+      <div>
+        <div class="card" id="qcard"></div>
+        <div class="card" id="livecard"></div>
+        <div class="card" id="playerscard"></div>
+      </div>
+      <div>
+        <div class="card" id="teamcard"></div>
+        <div class="card" id="joincard"></div>
+        <div class="card tight">
+          <div class="card__h"><h3>도구</h3></div>
+          <div class="tools">
+            <button class="btn sm blue" id="openStage">발표 화면 열기</button>
+            <button class="btn sm ghost" id="undo">직전 화면으로</button>
+            <button class="btn sm ghost" id="resetAll" style="grid-column:1 / -1;color:#ffa9b8">전체 초기화</button>
+          </div>
+          <div class="hintline">
+            발표 화면은 새 창으로 열립니다. 그 창을 프로젝터 쪽으로 옮기고 <b>F11</b>(전체 화면)을 누르세요.
+            노트북 화면은 <b>확장</b>으로 두고 복제하지 않는 것이 좋습니다.<br>
+            단축키: <b>R</b> 정답 공개 · <b>N</b> 다음 문제 · <b>B</b> 중간 집계
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="action">
+  <button class="btn board" id="btnBoard">중간 집계<small>최고 득점자·조 순위</small></button>
+  <button class="btn reveal" id="btnReveal">정답 공개<small>정답을 크게 띄웁니다</small></button>
+  <button class="btn next" id="btnNext">1번 문제 시작<small>발표 화면에 문제를 띄웁니다</small></button>
+</div>
+
+<script src="js/questions.js"></script>
+<script src="js/core.js"></script>
+<script src="js/host.js"></script>
+</body>
+</html>
