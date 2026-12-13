@@ -4,6 +4,9 @@
   var GB = window.GB, $ = GB.$, esc = GB.esc, QN = GB.QN;
 
   var ME = GB.LS.get('gbv2.player', null);
+  /* 점검용: 주소에 ?name=..&team=..&pid=.. 를 주면 그 값으로 입장합니다 (여러 탭 시험용) */
+  var QS = GB.qsv();
+  if (QS.name) ME = { pid: QS.pid || ('p' + GB.rnd(6)), name: QS.name, team: QS.team || '1', sid: null };
   if (!ME || !ME.name || !ME.pid) { location.replace('index.html' + location.search); return; }
 
   var app = $('#app'), netEl = $('#net'), meEl = $('#me');
