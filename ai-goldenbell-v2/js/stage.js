@@ -119,7 +119,7 @@
         '<div class="s-q small"><h2>' + esc(st.qt || '') + '</h2></div>' +
         '<div class="s-reveal ' + (a === 'O' ? 'o' : 'x') + '">' +
         '<div class="ansbg"></div>' +
-        '<div class="cap">정 답 은</div>' +
+        '<div class="cap">정 답</div>' +
         '<div class="ans">' + esc(a) + '</div>' +
         '<div class="sum"><div class="o">O <b id="sO">0</b></div><div class="x">X <b id="sX">0</b></div><div class="m">미응답 <b id="sM">0</b></div></div>' +
         '</div>';

@@ -183,7 +183,7 @@
       '<div class="kpi o"><div class="n">' + s.o.length + '</div><div class="l">O 선택</div></div>' +
       '<div class="kpi x"><div class="n">' + s.x.length + '</div><div class="l">X 선택</div></div>' +
       '<div class="kpi miss"><div class="n">' + s.miss.length + '</div><div class="l">미응답</div></div>' +
-      '<div class="kpi sum"><div class="n">' + s.total + '</div><div class="l">응답 완료</div></div>' +
+      '<div class="kpi sum"><div class="n">' + s.total + '</div><div class="l">참가자</div></div>' +
       '</div>';
     if (shown && s.miss.length) {
       lh += '<div class="sectitle" style="margin:14px 0 0">아직 안 누른 사람 ' + s.miss.length + '명</div><div class="names">' +
