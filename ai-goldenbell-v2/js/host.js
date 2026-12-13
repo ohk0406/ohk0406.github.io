@@ -243,7 +243,9 @@
     $('#playerscard').innerHTML = ph2;
 
     /* 입장 안내 */
-    var joinUrl = location.origin + location.pathname.replace(/host\.html$/, '') + (location.search || '');
+    /* 입장 주소: 기본은 깔끔한 주소, 점검용 room 이 있을 때만 붙입니다 */
+    var joinUrl = location.origin + location.pathname.replace(/host\.html$/, '') +
+      (GB.ROOM && GB.ROOM !== 'main' ? '?room=' + encodeURIComponent(GB.ROOM) : '');
     $('#joincard').innerHTML = '<div class="card__h"><h3>참가자 입장</h3></div>' +
       '<div class="center"><div class="qrbox"><img src="assets/qr-join.png" alt="참가자 입장 QR"></div></div>' +
       '<div class="linkbox" style="margin-top:12px">' + esc(joinUrl) + '</div>' +
