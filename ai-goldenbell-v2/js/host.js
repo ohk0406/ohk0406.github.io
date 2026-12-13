@@ -252,8 +252,8 @@
     bRev.disabled = H.ph !== 'q';
     bRev.innerHTML = (H.ph === 'reveal' ? '정답 공개됨' : '정답 공개') +
       '<small>' + (H.ph === 'q' ? '정답을 크게 띄웁니다' : H.ph === 'reveal' ? '이미 공개했습니다' : '문제 중에만') + '</small>';
-    bNext.innerHTML = (H.ph === 'lobby' ? '1번 문제 시작' : H.ph === 'end' ? '처음부터' : '다음 문제') +
-      '<small>' + (H.ph === 'lobby' ? '발표 화면에 문제를 띄웁니다' : H.ph === 'end' ? '새 세션으로 초기화' : (H.qi + 2 <= QN() ? 'Q' + (H.qi + 2) + '로' : '마지막 문제')) + '</small>';
+    bNext.innerHTML = (H.ph === 'lobby' ? '1번 문제 시작' : H.ph === 'end' ? '처음부터' : (H.qi + 1 >= QN() ? '결과 보기' : '다음 문제')) +
+      '<small>' + (H.ph === 'lobby' ? '발표 화면에 문제를 띄웁니다' : H.ph === 'end' ? '새 세션으로 초기화' : (H.qi + 1 >= QN() ? '최종 순위를 띄웁니다' : 'Q' + (H.qi + 2) + '로')) + '</small>';
     bBrd.className = 'btn board' + (H.ov === 'board' ? ' on' : '');
     bBrd.innerHTML = (H.ov === 'board' ? '집계 닫기' : '중간 집계') +
       '<small>' + (H.ov === 'board' ? '문제 화면으로 돌아갑니다' : '최고 득점자·조 순위') + '</small>';

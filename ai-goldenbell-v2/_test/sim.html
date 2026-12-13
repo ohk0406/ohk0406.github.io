@@ -30,7 +30,7 @@
   var NAMES = ['김민수','이서연','박준호','최지우','정하늘','강도윤','조은비','윤서준','임채원','한지민',
                '오세훈','서지안','노민재','배수아','문태오','신유진','권하람','황시우','안소율','전다현',
                '홍제인','유가온','고다인','심예린','차은호','주아린','남기훈','표승우','길하윤','마루한'];
-  var net = new GB.Net({ role: 'player', onStatus: paint });
+  var net = new GB.Net({ role: 'player', onS: function (d) { if (d && d.t === 'state') window.__qi = d.qi; }, onStatus: paint });
   document.getElementById('n').textContent = N;
 
   function pid(i){ return 'sp' + i; }
