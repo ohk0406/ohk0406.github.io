@@ -222,13 +222,13 @@
       curQ = '<div class="curq">Q' + (st.qi + 1) + ' 응답 ' + (c.o + c.x) + '명 · 아직 정답을 공개하지 않았습니다</div>';
     }
 
-    return '<div class="board" id="ovOv">' +
-      '<div class="board__head">' +
+    return '<div class="bov" id="ovOv">' +
+      '<div class="bov__head">' +
       '<h2 class="bt">' + (isEnd ? '최종 결과' : '중간 집계') + '</h2>' +
       '<div class="bs">' + (isEnd ? '골든벨 종료' : '문제 ' + (st.qi + 1) + ' / ' + (st.qn || QN())) + ' · 참가자 ' + c.total + '명</div>' +
       '<div class="bq">' + (st.a ? 'Q' + (st.qi + 1) + ' 정답 반영' : 'Q' + (st.qi + 1) + ' 정답 반영 전') + '</div>' +
       '</div>' +
-      '<div class="board__grid">' +
+      '<div class="bov__grid">' +
       '<div class="bcol"><div class="ch">최고 득점자</div>' +
       (best && topScore > 0
         ? '<div class="bnum"><div class="who">' + esc(best[1]) + '</div><div><span class="sc">' + best[4] + '점</span> <span class="scl">' + esc(GB.teamName(best[2])) + '</span></div></div>' +
@@ -245,8 +245,8 @@
       '</div>' +
       '</div>' +
       (isEnd
-        ? '<div class="board__foot"><span class="hintx">진행자 화면에서 「처음부터」를 누르면 새 세션이 시작됩니다</span></div>'
-        : '<div class="board__foot"><button class="btn gold" id="backBtn">문제로 돌아가기</button>' +
+        ? '<div class="bov__foot"><span class="hintx">진행자 화면에서 「처음부터」를 누르면 새 세션이 시작됩니다</span></div>'
+        : '<div class="bov__foot"><button class="btn gold" id="backBtn">문제로 돌아가기</button>' +
           '<span class="hintx">진행자 화면의 「중간 집계」를 다시 눌러도 닫힙니다</span></div>') +
       '</div>';
   }

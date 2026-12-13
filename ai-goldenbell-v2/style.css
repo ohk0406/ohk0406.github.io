@@ -353,13 +353,13 @@ body[data-role=stage]{background:#05080f; overflow:hidden; height:100vh}
 .s-join .cap{font-size:2.2vh; font-weight:900; color:#0b1530; margin-top:1.4vh}
 .s-join .url{font-size:1.8vh; font-weight:800; color:#4a5a80; margin-top:.6vh}
 /* 중간 집계 */
-.board{position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; padding:4vh 4vw 3vh;
+.bov{position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; padding:4vh 4vw 3vh;
   background:radial-gradient(120% 90% at 50% -10%, #1a2f5e 0%, #070d1c 60%, #05080f 100%);}
-.board__head{display:flex; align-items:center; gap:2vw; flex:none}
-.board__head .bt{font-size:5vh; font-weight:900; letter-spacing:-.03em; margin:0; color:#fff}
-.board__head .bs{font-size:2.2vh; font-weight:800; color:#9fb1d2}
-.board__head .bq{margin-left:auto; font-size:2.2vh; font-weight:900; color:#ffd479; background:rgba(255,201,74,.12); border:1px solid rgba(255,201,74,.3); padding:1vh 1.8vh; border-radius:1.4vh}
-.board__grid{flex:1; display:grid; grid-template-columns:1fr 1fr; gap:3vw; margin-top:3vh; min-height:0}
+.bov__head{display:flex; align-items:center; gap:2vw; flex:none}
+.bov__head .bt{font-size:5vh; font-weight:900; letter-spacing:-.03em; margin:0; color:#fff}
+.bov__head .bs{font-size:2.2vh; font-weight:800; color:#9fb1d2}
+.bov__head .bq{margin-left:auto; font-size:2.2vh; font-weight:900; color:#ffd479; background:rgba(255,201,74,.12); border:1px solid rgba(255,201,74,.3); padding:1vh 1.8vh; border-radius:1.4vh}
+.bov__grid{flex:1; display:grid; grid-template-columns:1fr 1fr; gap:3vw; margin-top:3vh; min-height:0}
 .bcol{background:rgba(255,255,255,.045); border:1px solid var(--line); border-radius:2.4vh; padding:2.6vh 2.4vw; display:flex; flex-direction:column; min-height:0}
 .bcol .ch{font-size:2vh; font-weight:900; letter-spacing:.1em; color:#8ea3c9; margin-bottom:1.6vh}
 .bnum{display:flex; align-items:baseline; gap:1.4vw}
@@ -383,9 +383,9 @@ body[data-role=stage]{background:#05080f; overflow:hidden; height:100vh}
 .bars .brow .bval{text-align:right; color:#dbe6ff; font-variant-numeric:tabular-nums}
 .bars .brow.first .bt2,.bars .brow.first .bval{color:var(--gold2)}
 .bars .brow.first .btrack i{background:linear-gradient(90deg,#e39a00,#ffd97a)}
-.board__foot{flex:none; display:flex; align-items:center; justify-content:center; gap:3vw; margin-top:2.6vh}
-.board__foot .btn{width:auto; min-width:34vh; padding:2.2vh 4vh; font-size:2.6vh; border-radius:2vh}
-.board__foot .hintx{font-size:1.8vh; color:#7f92b5; font-weight:700}
+.bov__foot{flex:none; display:flex; align-items:center; justify-content:center; gap:3vw; margin-top:2.6vh}
+.bov__foot .btn{width:auto; min-width:34vh; padding:2.2vh 4vh; font-size:2.6vh; border-radius:2vh}
+.bov__foot .hintx{font-size:1.8vh; color:#7f92b5; font-weight:700}
 .curq{margin-top:auto; padding-top:1.6vh; border-top:1px solid var(--line); font-size:1.8vh; font-weight:700; color:#9fb1d2; line-height:1.6}
 .curq b{color:#dbe6ff}
 /* 시작 오버레이 */
