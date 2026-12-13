@@ -237,7 +237,7 @@
       '<div class="bcol"><div class="ch">최고 득점자</div>' +
       (best && topScore > 0
         ? '<div class="bnum"><div class="who"' + (ties > 3 ? ' style="font-size:5.4vh"' : '') + '>' + (ties > 3 ? ties + '명 공동 1위' : esc(best[1])) + '</div>' +
-        '<div><span class="sc">' + topScore + '점</span> <span class="scl">' + esc(GB.teamName(best[2])) + '</span></div></div>' +
+        '<div><span class="sc">' + topScore + '점</span>' + (ties > 3 ? '' : ' <span class="scl">' + esc(GB.teamName(best[2])) + '</span>') + '</div></div>' +
         '<div class="bsub">' + (ties > 1 ? ties + '명 동점' : '단독 1위') + '</div>'
         : '<div class="bnum"><div class="who" style="font-size:4vh;color:#9fb1d2">아직 점수 없음</div></div>') +
       '<div class="rank">' + rows + '</div>' + curQ +

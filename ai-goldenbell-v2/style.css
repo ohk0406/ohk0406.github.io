@@ -144,6 +144,10 @@ body[data-role=player]{
   min-height:100vh;
 }
 .pwrap{max-width:560px; margin:0 auto; padding:16px 16px 26px; min-height:100vh; display:flex; flex-direction:column}
+@media (min-height:900px) and (min-width:700px){
+  body[data-role=player]{display:flex; align-items:center; justify-content:center}
+  .pwrap{min-height:0; height:min(860px,94vh); border:1px solid var(--line); border-radius:30px; background:rgba(255,255,255,.03); box-shadow:0 30px 80px rgba(0,0,0,.45); padding:20px}
+}
 .phead{display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; font-weight:800; color:var(--muted); padding:4px 2px 14px}
 .phead .me{color:#dbe6ff; font-size:14px; font-weight:900}
 .netdot{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line)}
