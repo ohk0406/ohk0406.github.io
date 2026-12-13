@@ -49,7 +49,7 @@
     var ps = [], n = 0;
     for (var pid in H.ps) {
       var p = H.ps[pid]; n++;
-      ps.push([pid, p.n, p.t, p.a[H.qi] || '', scoreOf(p), (GB.now() - p.ls) < 26000 ? 1 : 0]);
+      ps.push([pid, p.n, p.t, p.a[H.qi] || '', scoreOf(p), (GB.now() - p.ls) < 45000 ? 1 : 0]);
     }
     ps.sort(function (a, b) { return String(a[1]).localeCompare(String(b[1]), 'ko'); });
     var q = GB.Q(H.qi);
@@ -90,7 +90,7 @@
       for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(p.t)) row = list[i];
       if (!row) continue;
       row.n++; row.sc += scoreOf(p);
-      if ((GB.now() - p.ls) < 26000) row.on++;
+      if ((GB.now() - p.ls) < 45000) row.on++;
       if (p.a[H.qi]) row.ans++;
     }
     list.sort(function (a, b) { return b.sc - a.sc || a.id - b.id; });
@@ -188,7 +188,7 @@
     if (shown && s.miss.length) {
       lh += '<div class="sectitle" style="margin:14px 0 0">아직 안 누른 사람 ' + s.miss.length + '명</div><div class="names">' +
         s.miss.map(function (p) {
-          var off = (GB.now() - p.ls) > 26000;
+          var off = (GB.now() - p.ls) > 45000;
           return '<span class="nm miss' + (off ? ' off' : '') + '">' + esc(p.n) + (off ? ' (연결 끊김)' : '') + '</span>';
         }).join('') + '</div>';
     }
@@ -197,7 +197,7 @@
         (s.ok.map(function (p) { return '<span class="nm o">' + esc(p.n) + '</span>'; }).join('') || '<span class="nm">없음</span>') + '</div>';
       lh += '<div class="sectitle" style="margin:14px 0 0">오답 ' + s.no.length + '명 <span style="font-weight:700;letter-spacing:0">(미응답 포함)</span></div><div class="names">' +
         (s.no.map(function (p) {
-          var off = (GB.now() - p.ls) > 26000;
+          var off = (GB.now() - p.ls) > 45000;
           return '<span class="nm x' + (off ? ' off' : '') + '">' + esc(p.n) + (p.a[H.qi] ? '' : ' · 미응답') + '</span>';
         }).join('') || '<span class="nm">없음</span>') + '</div>';
     }
@@ -223,17 +223,21 @@
     var rows = [];
     for (var pid in H.ps) {
       var p = H.ps[pid];
-      rows.push({ pid: pid, p: p, sc: scoreOf(p), a: p.a[H.qi] || '', off: (GB.now() - p.ls) > 26000 });
+      rows.push({ pid: pid, p: p, sc: scoreOf(p), a: p.a[H.qi] || '', off: (GB.now() - p.ls) > 45000 });
     }
     rows.sort(function (a, b) { return b.sc - a.sc || String(a.p.n).localeCompare(String(b.p.n), 'ko'); });
-    var ph2 = '<div class="card__h"><h3>참가자 ' + rows.length + '명</h3><span class="chip">' + (H.ph === 'reveal' ? '이번 문제 결과 포함' : '앞 문제까지 점수') + '</span></div>';
+    var nameCount = {}, dupPair = 0;
+    rows.forEach(function (r) { nameCount[r.p.n] = (nameCount[r.p.n] || 0) + 1; });
+    for (var nk in nameCount) if (nameCount[nk] > 1) dupPair++;
+    var ph2 = '<div class="card__h"><h3>참가자 ' + rows.length + '명</h3>' +
+      (dupPair ? '<span class="chip bad">동명이인 ' + dupPair + '쌍 · 조 확인</span>' : '') +
+      '<span class="chip">' + (H.ph === 'reveal' ? '이번 문제 결과 포함' : '앞 문제까지 점수') + '</span></div>';
     ph2 += rows.map(function (r) {
       var mark = r.a === 'O' ? '<div class="pa o">O</div>' : r.a === 'X' ? '<div class="pa x">X</div>' : '<div class="pa none">–</div>';
       return '<div class="prow' + (r.off ? ' off' : '') + '" style="' + (r.off ? 'opacity:.5' : '') + '">' +
         '<div class="pt">' + esc(GB.teamName(r.p.t)) + '</div>' +
         '<div class="pn">' + esc(r.p.n) + '</div>' + mark +
-        '<div class="ps">' + r.sc + '점</div></div>';
-    }).join('') || '<div class="hintline">아직 입장한 참가자가 없습니다.</div>';
+        '<div class="ps">' + r.sc + '점</div></div>';    }).join('') || '<div class="hintline">아직 입장한 참가자가 없습니다.</div>';
     $('#playerscard').innerHTML = ph2;
 
     /* 입장 안내 */

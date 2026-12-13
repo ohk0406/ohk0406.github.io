@@ -47,7 +47,7 @@
   function simAns(v, frac){
     var cnt = 0;
     for (var i = 0; i < N; i++){
-      if ((i % 100) / 100 >= frac) continue;
+      if (i / N >= frac) continue;
       net.send({ t: 'ans', pid: pid(i), qi: window.__qi == null ? 0 : window.__qi, v: v });
       cnt++;
     }

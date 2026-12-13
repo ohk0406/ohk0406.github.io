@@ -198,19 +198,24 @@
     var ties = tops.filter(function (p) { return p[4] === topScore && topScore > 0; }).length;
 
     var rows = '';
-    tops.slice(0, 6).forEach(function (p, i) {
+    var shown = tops.slice(0, 8);
+    shown.forEach(function (p, i) {
       if (p[4] <= 0 && i > 0) return;
       rows += '<div class="rrow' + (i === 0 && p[4] > 0 ? ' first' : '') + '">' +
         '<div class="ri">' + (i + 1) + '</div>' +
         '<div class="rn">' + esc(p[1]) + ' <span class="rt">' + esc(GB.teamName(p[2])) + '</span></div>' +
         '<div class="rs">' + p[4] + '점</div></div>';
     });
+    if (tops.length > shown.length && topScore > 0) {
+      rows += '<div class="rrow"><div class="rn" style="color:#7f92b5">외 ' + (tops.length - shown.length) + '명</div></div>';
+    }
     if (!rows) rows = '<div class="rrow"><div class="rn" style="color:#7f92b5">아직 점수가 없습니다</div></div>';
 
     var bars = ts.map(function (t, i) {
+      var w = t.sc > 0 ? Math.round(28 + 72 * (t.sc / maxSc)) : 0;
       return '<div class="brow' + (i === 0 && t.sc > 0 ? ' first' : '') + '">' +
         '<div class="bt2">' + esc(t.name) + '</div>' +
-        '<div class="btrack"><i style="width:' + Math.round(t.sc / maxSc * 100) + '%"></i></div>' +
+        '<div class="btrack"><i style="width:' + w + '%"></i></div>' +
         '<div class="bval">' + t.sc + '점</div></div>';
     }).join('');
 
@@ -231,7 +236,8 @@
       '<div class="bov__grid">' +
       '<div class="bcol"><div class="ch">최고 득점자</div>' +
       (best && topScore > 0
-        ? '<div class="bnum"><div class="who">' + esc(best[1]) + '</div><div><span class="sc">' + best[4] + '점</span> <span class="scl">' + esc(GB.teamName(best[2])) + '</span></div></div>' +
+        ? '<div class="bnum"><div class="who"' + (ties > 3 ? ' style="font-size:5.4vh"' : '') + '>' + (ties > 3 ? ties + '명 공동 1위' : esc(best[1])) + '</div>' +
+        '<div><span class="sc">' + topScore + '점</span> <span class="scl">' + esc(GB.teamName(best[2])) + '</span></div></div>' +
         '<div class="bsub">' + (ties > 1 ? ties + '명 동점' : '단독 1위') + '</div>'
         : '<div class="bnum"><div class="who" style="font-size:4vh;color:#9fb1d2">아직 점수 없음</div></div>') +
       '<div class="rank">' + rows + '</div>' + curQ +
