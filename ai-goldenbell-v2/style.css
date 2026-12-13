@@ -86,6 +86,21 @@ body[data-role=landing]{background:#05080f}
   box-shadow:0 30px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
   backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
 }
+@media (max-width:900px){
+  .landing{grid-template-columns:1fr; padding:28px 18px 40px; gap:22px; align-items:start}
+  .hero__title{flex-wrap:wrap; row-gap:8px}
+  .hero__title h1{font-size:clamp(40px,11.5vw,64px)}
+  .live{align-self:center; margin-top:0}
+  .bgimg{background-position:center 30%}
+}
+@media (max-width:560px){
+  .hero__desc{display:none}
+  .steps{display:none}
+  .hero__eyebrow{font-size:12px; padding:7px 12px}
+  .hero__when{font-size:12.5px; padding:7px 12px; margin-top:12px}
+  .panel{padding:20px; border-radius:22px}
+  .panel + .panel{margin-top:12px}
+}
 .panel + .panel{margin-top:16px}
 .panel__head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px}
 .panel__title{font-size:19px; font-weight:900; letter-spacing:-.02em; margin:0}
